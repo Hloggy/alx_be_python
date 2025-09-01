@@ -19,6 +19,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from taskapp.views import TaskViewSet, NotificationViewSet, RegisterView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from django.shortcuts import redirect
 
 router = DefaultRouter()
 router.register(r"tasks", TaskViewSet, basename="task")
@@ -34,5 +35,7 @@ urlpatterns = [
 
     # API
     path("", include(router.urls)),
+    path('api/', include('taskapp.urls')),
+    path('', lambda request:redirect('api/', permanent=False)),
 ]
 
